@@ -33,10 +33,12 @@ figures:
     on dust (\( P_{\rm Rad}^{\rm Direct} \); blue), IR radiation pressure on dust
     (\( P_{\rm Rad}^{\rm Reprocessed} \); red), ionizing radiation pressure on H (\(
     P_{\rm Rad}^{\rm Ion} \); green), stellar wind pressure (\( P_{\rm Wind} \); yellow),
-    warm ionized gas pressure (\( P_{\rm Therm} \); gray ), turbulent ISM pressure
+    warm ionized gas pressure (\( P_{\rm Therm} \); gray and teal), turbulent ISM pressure
     (\( \langle P_{\rm Turb}\rangle \); pink) and ISM disk equilibrium pressure (\(
     \langle P_{\rm DE}\rangle \); purple). Dot-dashed lines show respective pressure
-    distributions at \( A_{\rm V}\times 3 \). Pink and purple dot-dashed lines use
+    distributions at \( A_{\rm V}\times 3 \). Orange dashed lines indicate \( P_{\rm Wind} \) for \( α_{P} \) = 10. We include \( P_{\rm Therm} \) values using \( n_e \) from the Str¨omgren estimate
+    (grey) and [SII] (teal), at fiducial \( T_{e}  = 8000 K \). Dotted lines vary Te between 5,000 K and 12,000 K, and dashed lines show
+    \( n_{e,[SII]} ×  5 \). Pink and purple dot-dashed lines use
     a Milky Way \( \alpha_{\rm CO}^{\rm MW} \) instead of the fiducial \( \alpha_{\rm
     CO}^{\rm LIRG}=1.38\rm\,M_{\odot}pc^{-2}/(K\,km\,s^{-1}) \).
 
