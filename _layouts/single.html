@@ -37,7 +37,9 @@ layout: default
         {% if page.collection == 'teaching' %}
           <p> {{ page.type }}, <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.venue and page.in_review %}
-            <p>{{ page.venue }}, in review</p>
+          <p>{{ page.venue }}, in review</p>
+        {% elsif page.in_press %}
+          <p>In press, {{ page.in_press }}</p>
         {% elsif page.venue and page.date %}
           <p class="small">Published in <i>{{ page.venue }}</i>, {{ page.date | default: "1900-01-01" | date: "%Y" }} </p>
         {% elsif page.date %}
