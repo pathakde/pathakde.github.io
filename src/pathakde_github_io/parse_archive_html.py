@@ -53,7 +53,7 @@ def parse_figure_html(html_content: str, arxiv_id: str) -> list[ArxivFigure]:
             if data:
                 if "://" not in data and not data.startswith("/"):
                     obj["data"] = "/html/" + data
-            
+
             style = obj.get("style")
             disable_pointer_events = "pointer-events: none;"
             if style:
@@ -73,7 +73,16 @@ def parse_figure_html(html_content: str, arxiv_id: str) -> list[ArxivFigure]:
         allowed_tags.add("object")
 
         allowed_attributes = dict(nh3.ALLOWED_ATTRIBUTES)
-        allowed_attributes["object"] = {"data", "type", "width", "height", "name", "class", "id", "style"}
+        allowed_attributes["object"] = {
+            "data",
+            "type",
+            "width",
+            "height",
+            "name",
+            "class",
+            "id",
+            "style",
+        }
 
         cleaned_figure = nh3.clean(
             str(figure),

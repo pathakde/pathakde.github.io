@@ -171,7 +171,8 @@ def write_figures_file(
 
 
 def write_figures_yml_from_arxiv(
-    publication: PublicationWithAbstract, arxiv_figures: list[ArxivFigure], save_path):
+    publication: PublicationWithAbstract, arxiv_figures: list[ArxivFigure], save_path
+):
     data = {
         "abstract": publication.abstract,
         "figures": list(
@@ -183,7 +184,7 @@ def write_figures_yml_from_arxiv(
                 },
                 arxiv_figures,
             )
-        )
+        ),
     }
 
     with open(save_path, "w", encoding="utf-8") as file:
@@ -357,7 +358,6 @@ def main():
                     arxiv_id = publication.arxiv_html.split("/")[-1]
                     arxiv_figures = parse_figure_html(arxiv_html_content, arxiv_id)
 
-
                     publication_with_abstract = get_abstract(
                         publication=publication, api_key=ADS_API_KEY
                     )
@@ -365,9 +365,11 @@ def main():
                     if publication_with_abstract is None:
                         publication_with_abstract = PublicationWithAbstract(abstract="")
 
-                    write_figures_yml_from_arxiv(publication_with_abstract, arxiv_figures, figures_yml_file_path)
+                    write_figures_yml_from_arxiv(
+                        publication_with_abstract, arxiv_figures, figures_yml_file_path
+                    )
                     continue
-                
+
                 if not figures:
                     figures = get_figures(bibcode, ADS_API_KEY)
 
