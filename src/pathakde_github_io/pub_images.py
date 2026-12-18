@@ -18,12 +18,14 @@ if not ADS_API_KEY.strip():
 
 DOWNLOAD_FIGURES = os.environ.get("DOWNLOAD_FIGURES").lower() == "true"
 
+
 def main():
     for publication in get_publications():
         bibcode = publication.bibcode
 
         logger.debug("========")
         logger.debug(f"publication={publication} bibcode={bibcode}")
+
 
 if __name__ == "__main__":
     main()

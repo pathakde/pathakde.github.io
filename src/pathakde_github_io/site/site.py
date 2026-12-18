@@ -1,11 +1,8 @@
 import frontmatter
-
 from loguru import logger
 from pydantic import BaseModel, Field
 
 from pathakde_github_io.config import PROJECT_ROOT
-
-from pydantic import BaseModel
 
 
 class Publication(BaseModel):
@@ -16,6 +13,7 @@ class Publication(BaseModel):
 
     def published(self):
         return not self.in_press and not self.in_review
+
 
 def get_publications() -> list[Publication]:
     dir_path = PROJECT_ROOT / "_publications"
@@ -28,7 +26,5 @@ def get_publications() -> list[Publication]:
         if not bibcode:
             raise Exception(f"{str(file)} missing bibcode from frontmatter")
 
-        publications.append(
-          Publication(**metadata)
-        )
+        publications.append(Publication(**metadata))
     return publications

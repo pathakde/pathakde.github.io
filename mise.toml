@@ -4,3 +4,15 @@ uv = "latest"
 [settings]
 idiomatic_version_file_enable_tools = ["python"]
 python.uv_venv_auto = "create|source"
+
+[tasks."make:pubs"]
+run="uv run src/pathakde_github_io/pub_images.py"
+
+[tasks."fmt"]
+run = [
+  "black .",
+	"isort --profile black .",
+]
+
+[tasks.dev]
+run="bundle exec jekyll serve --watch --live --future"
