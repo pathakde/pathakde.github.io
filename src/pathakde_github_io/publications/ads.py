@@ -10,7 +10,7 @@ class AdsClient:
     def __init__(self, api_key: str):
         self.authorization = f"Bearer {api_key}"
 
-    def get_graphics(self, bibcode: str) -> list[GraphicsRes]:
+    def get_graphics(self, bibcode: str):
         res = requests.get(
             f"https://api.adsabs.harvard.edu/v1/graphics/{bibcode}",
             headers={
@@ -23,9 +23,9 @@ class AdsClient:
             body = res.json()
             return GraphicsRes(**body)
         else:
-            return res.text
+            raise Exception(f"did not get ok response for get_graphics status={res.status_code} text={res.text}")
 
-    def get_abstract(self, bibcode: str) -> str:
+    def get_abstract(self, bibcode: str):
         res = requests.get(
             f"https://api.adsabs.harvard.edu/v1/search/query?q=bibcode%3A{bibcode}&fl=abstract",
             headers={"accept": "application/json", "authorization": self.authorization},
@@ -44,5 +44,4 @@ class AdsClient:
 
             return docs[0].abstract
         else:
-            logger.error(f"bad response for [get_abstract]={res.text}")
-            return None
+            raise Exception(f"did not get ok response for get_abstract status={res.status_code} text={res.text}")
