@@ -3,6 +3,7 @@ import os
 from dotenv import find_dotenv, load_dotenv
 from loguru import logger
 
+from pathakde_github_io.publications.ads import AdsClient
 from pathakde_github_io.site.site import (
     get_publications,
 )
@@ -18,13 +19,20 @@ if not ADS_API_KEY.strip():
 
 DOWNLOAD_FIGURES = os.environ.get("DOWNLOAD_FIGURES").lower() == "true"
 
+ads_client = AdsClient(ADS_API_KEY)
+
 
 def main():
     for publication in get_publications():
         bibcode = publication.bibcode
 
         logger.debug("========")
-        logger.debug(f"publication={publication} bibcode={bibcode}")
+        logger.debug(
+            f"publication found bibcode={bibcode} downloaded={publication.has_downloaded_images()}"
+        )
+
+        abstract = ads_client.get_abstract(bibcode)
+        logger.info(f"loaded abstract={abstract}")
 
 
 if __name__ == "__main__":
