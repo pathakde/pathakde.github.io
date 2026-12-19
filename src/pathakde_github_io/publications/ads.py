@@ -23,7 +23,9 @@ class AdsClient:
             body = res.json()
             return GraphicsRes(**body)
         else:
-            raise Exception(f"did not get ok response for get_graphics status={res.status_code} text={res.text}")
+            raise Exception(
+                f"did not get ok response for get_graphics status={res.status_code} text={res.text}"
+            )
 
     def get_abstract(self, bibcode: str):
         res = requests.get(
@@ -44,4 +46,6 @@ class AdsClient:
 
             return docs[0].abstract
         else:
-            raise Exception(f"did not get ok response for get_abstract status={res.status_code} text={res.text}")
+            raise Exception(
+                f"did not get ok response for get_abstract status={res.status_code} text={res.text}"
+            )

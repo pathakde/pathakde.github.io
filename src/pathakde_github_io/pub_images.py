@@ -24,25 +24,28 @@ ads_client = AdsClient(ADS_API_KEY)
 
 def main():
     for publication in get_publications():
-        try:
-            bibcode = publication.bibcode
+        if not publication.published():
+            logger.debug(f"bibcode={bibcode} not published")
+        else:
+            try:
+                bibcode = publication.bibcode
 
-            logger.debug("========")
-            logger.debug(
-                f"publication found bibcode={bibcode} downloaded={publication.has_downloaded_images()}"
-            )
+                logger.debug("========")
+                logger.debug(
+                    f"publication found bibcode={bibcode} downloaded={publication.has_downloaded_images()}"
+                )
 
-            abstract = ads_client.get_abstract(bibcode)
-            logger.info(f"loaded abstract={abstract}")
+                abstract = ads_client.get_abstract(bibcode)
+                logger.info(f"loaded abstract={abstract}")
 
-            graphics = ads_client.get_graphics(bibcode)
-            logger.info(f"loaded graphics={graphics}")
+                graphics = ads_client.get_graphics(bibcode)
+                logger.info(f"loaded graphics={graphics}")
 
-            for f in graphics.figures:
-                for i in f.images:
-                    logger.info(f"image_link={i.highres_image_link()}")
-        except Exception as e:
-            logger.exception(e)
+                for f in graphics.figures:
+                    for i in f.images:
+                        logger.info(f"image_link={i.highres_image_link()}")
+            except Exception as e:
+                logger.exception(e)
 
 
 if __name__ == "__main__":

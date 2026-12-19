@@ -4,6 +4,8 @@ from pydantic import BaseModel, Field
 
 from pathakde_github_io.config import PROJECT_ROOT
 
+DATA_DIR = PROJECT_ROOT / "_data"
+
 
 class Publication(BaseModel):
     bibcode: str
@@ -15,7 +17,7 @@ class Publication(BaseModel):
         return not self.in_press and not self.in_review
 
     def data_dir(self):
-        return PROJECT_ROOT / "_data" / "pubs" / self.bibcode
+        return DATA_DIR / "pubs" / self.bibcode
 
     def has_downloaded_images(self) -> bool:
         # Define common image extensions (lowercase for normalization)
