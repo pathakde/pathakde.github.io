@@ -3,15 +3,14 @@ from pydantic import BaseModel
 
 class Image(BaseModel):
     thumbnail: str
-    highres: str
+    highres: str  # link to astroexplorer
+
+    def file_id(self):
+        return self.highres.split("/")[-1]
 
     def highres_image_link(self):
-        thumbnail = self.thumbnail
-        highres = self.highres  # link to astroexplorer
-
-        file_id = highres.split("/")[-1]
-        highres_file = file_id + "_hr.jpg"
-        return "/".join(thumbnail.split("/")[:-1]) + "/" + highres_file
+        highres_file = self.file_id() + "_hr.jpg"
+        return "/".join(self.thumbnail.split("/")[:-1]) + "/" + highres_file
 
 
 class Figure(BaseModel):

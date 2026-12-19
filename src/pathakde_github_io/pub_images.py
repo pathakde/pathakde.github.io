@@ -4,10 +4,12 @@ from dotenv import find_dotenv, load_dotenv
 from loguru import logger
 
 from pathakde_github_io.publications.ads import AdsClient
+from pathakde_github_io.publications.astro_explorer import get_caption
 from pathakde_github_io.site.site import (
+    DataFile,
+    Figure,
     get_publications,
     write_data_file,
-    DataFile
 )
 
 if not find_dotenv():
@@ -32,22 +34,23 @@ def main():
             try:
                 bibcode = publication.bibcode
 
-                logger.debug("========")
-                logger.debug(
-                    f"publication found bibcode={bibcode} downloaded={publication.has_downloaded_images()}"
-                )
-
                 abstract = ads_client.get_abstract(bibcode)
-                logger.info(f"loaded abstract={abstract}")
-
                 graphics = ads_client.get_graphics(bibcode)
-                logger.info(f"loaded graphics={graphics}")
 
+                data_file_figures: list[Figure] = []
                 for f in graphics.figures:
                     for i in f.images:
-                        logger.info(f"image_link={i.highres_image_link()}")
-                
-                data_file = DataFile(abstract, [])
+                        caption = get_caption(i)
+                        data_file_figures.append(
+                            Figure(
+                                id=i.file_id(),
+                                image_path=i.highres_image_link(),
+                                url=i.highres,
+                                caption=caption,
+                            )
+                        )
+
+                data_file = DataFile(abstract, data_file_figures)
 
                 write_data_file(publication, data_file)
             except Exception as e:
