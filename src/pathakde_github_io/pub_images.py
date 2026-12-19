@@ -34,8 +34,10 @@ DOWNLOAD_FIGURES = os.environ.get("DOWNLOAD_FIGURES").lower() == "true"
 async def data_file_from_ads(
     ads_client: AdsClient, client: httpx2.AsyncClient, bibcode: str
 ):
-    abstract = await ads_client.get_abstract(bibcode)
-    graphics = await ads_client.get_graphics(bibcode)
+    abstract, graphics = await  asyncio.gather(
+        ads_client.get_abstract(bibcode),
+        ads_client.get_graphics(bibcode),
+    )
 
     data_file_figures: list[Figure] = []
 
@@ -71,9 +73,11 @@ async def data_file_from_ads(
 async def data_file_from_arxiv(
     ads_client: AdsClient, client: httpx2.AsyncClient, bibcode: str, arxiv_html: str
 ):
-    abstract = await ads_client.get_abstract(bibcode)
+    abstract, arxiv_html_content = await asyncio.gather(
+        ads_client.get_abstract(bibcode),
+        get_arxiv_html(client, arxiv_html),
+    )
 
-    arxiv_html_content = await get_arxiv_html(client, arxiv_html)
     arxiv_id = arxiv_html.split("/")[-1]
     arxiv_figures = parse_arxiv_html(arxiv_html_content, arxiv_id)
 
