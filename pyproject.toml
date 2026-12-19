@@ -11,6 +11,7 @@ dependencies = [
     "beautifulsoup4>=4.15.0",
     "black>=26.5.1",
     "coolname>=5.0.0",
+    "httpx2>=2.18.1",
     "isort>=8.0.1",
     "loguru>=0.7.3",
     "natsort>=8.4.0",

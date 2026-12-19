@@ -1,0 +1,57 @@
+abstract: Stellar feedback (e.g., radiation, stellar winds, photo-ionization, supernovae)
+  sets star formation efficiencies, drives cloud dispersal, shapes cluster evolution,
+  and is highly dependent on the local environment. We present the first cluster-scale
+  measurements of all major modes of pre-supernova stellar feedback in \(\sim\)1300
+  young, massive star clusters in NGC 3256, the closest merging luminous infrared
+  galaxy (LIRG). Using a combination of VLT/MUSE, HST, JWST/NIRCam, JWST/MIRI, and
+  ALMA data, we measure the strength of stellar feedback (ultraviolet, infrared, ionizing
+  radiation pressures, ionized gas pressure, stellar wind pressure) across NGC 3256,
+  and compare to feedback measurements in normal star forming galaxies from the PHANGS
+  sample. While ionized gas pressure is the dominant feedback mechanism in normal
+  galaxies, radiation pressure dominates over ionized gas pressure in NGC 3256 (accounting
+  for \(\gtrsim50\%\) of the total pre-supernova feedback budget). Despite \(\sim100\times\)
+  higher local interstellar medium (ISM) pressures in NGC 3256 compared to PHANGS,
+  most star clusters in NGC 3256 still appear over-pressured by about a factor of
+  three relative to the confining ISM pressures, suggesting that pre-supernova feedback
+  is critical for driving HII region expansion even in dense starburst environments.
+  Only clusters in the densest regions (within \(\sim1\) kpc of either nucleus and along
+  the overlap region, \(Σ_{\rm Mol}\gtrsim500\,M_\odot\rm\,pc^{-2}\)) appear confined
+  by the dense ISM.
+figures:
+- id: S1.F1
+  figure_content: '<a href="https://arxiv.org/html/2612.13833v1#S1.F1" rel="noopener
+    noreferrer"><div>
+
+    <div><img alt="Refer to caption" height="153" src="https://arxiv.org/html/2612.13833v1/pressure_violin_plots.png"
+    width="476"/></div><div></div><div><img alt="Refer to caption" height="177" src="https://arxiv.org/html/2612.13833v1/NGC3256_jwst_img.png"
+    width="476"/></div><div></div><div><img alt="Refer to caption" height="177" src="https://arxiv.org/html/2612.13833v1/NGC3256_hst_img.png"
+    width="476"/></div></div></a>'
+  caption: '<span>Figure 1: </span>
+
+    <span>Top</span>: Summarizing the median, \( 16^{\rm th}{-}84^{\rm th} \) percentile,
+    and distribution of stellar feedback and ambient ISM pressures: UV radiation pressure
+    on dust (\( P_{\rm Rad}^{\rm Direct} \); blue), IR radiation pressure on dust
+    (\( P_{\rm Rad}^{\rm Reprocessed} \); red), ionizing radiation pressure on H (\(
+    P_{\rm Rad}^{\rm Ion} \); green), stellar wind pressure (\( P_{\rm Wind} \); yellow),
+    warm ionized gas pressure (\( P_{\rm Therm} \); gray and teal), turbulent ISM pressure
+    (\( \langle P_{\rm Turb}\rangle \); pink) and ISM disk equilibrium pressure (\(
+    \langle P_{\rm DE}\rangle \); purple). Dot-dashed lines show respective pressure
+    distributions at \( A_{\rm V}\times 3 \). Orange dashed lines indicate \( P_{\rm Wind} \) for \( α_{P} \) = 10. We include \( P_{\rm Therm} \) values using \( n_e \) from the Str¨omgren estimate
+    (grey) and [SII] (teal), at fiducial \( T_{e}  = 8000 K \). Dotted lines vary Te between 5,000 K and 12,000 K, and dashed lines show
+    \( n_{e,[SII]} ×  5 \). Pink and purple dot-dashed lines use
+    a Milky Way \( \alpha_{\rm CO}^{\rm MW} \) instead of the fiducial \( \alpha_{\rm
+    CO}^{\rm LIRG}=1.38\rm\,M_{\odot}pc^{-2}/(K\,km\,s^{-1}) \).
+
+    <span>Middle</span>: JWST RGB image of NGC 3256, with locations of the Northern
+    (blue X) and Southern (red X) nucleus, with <cite><a href="https://arxiv.org/html/2612.13833v1#bib.bib13"
+    rel="noopener noreferrer" title="">Linden et al. [41]</a></cite> clusters overlaid,
+    colored by \( f_{\rm trap}=P_{\rm Rad}^{\rm Reprocessed}/P_{\rm Rad}^{\rm Direct}
+    \).
+
+    <span>Bottom</span>: HST image with clusters colored by \( P_{\rm Rad}^{\rm Direct}/P_{\rm
+    Therm} \).
+
+    \( P_{\rm Rad}^{\rm Direct} \) is the dominant stellar feedback term in most star
+    clusters.
+
+    '

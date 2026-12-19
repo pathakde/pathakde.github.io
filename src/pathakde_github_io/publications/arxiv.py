@@ -1,21 +1,24 @@
 from dataclasses import dataclass
 
+import httpx2
 import nh3
-import requests
 from bs4 import BeautifulSoup
 from coolname import generate
+from loguru import logger
 
 from pathakde_github_io.models import ArxivFigure
+from pathakde_github_io.time_helper import to_ms
 
 
-def get_arxiv_html(link: str):
-    response = requests.get(link)
+async def get_arxiv_html(client: httpx2.AsyncClient, link: str):
+    res = await client.get(link)
 
-    if response.ok:
-        return response.text
+    logger.debug(f"get_arxiv_html link={link} elapsed={to_ms(res.elapsed)}ms")
+    if res.is_success:
+        return res.text
     else:
         raise Exception(
-            f"failed to get ok response for get_arxiv_html status={response.status_code} text={response.text}"
+            f"failed to get ok response for get_arxiv_html status={res.status_code} text={res.text}"
         )
 
 

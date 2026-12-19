@@ -6,6 +6,7 @@ idiomatic_version_file_enable_tools = ["python"]
 python.uv_venv_auto = "create|source"
 
 [tasks."make:pubs"]
+env = { LOGURU_LEVEL = "INFO" }
 run="uv run src/pathakde_github_io/pub_images.py"
 
 [tasks."fmt"]

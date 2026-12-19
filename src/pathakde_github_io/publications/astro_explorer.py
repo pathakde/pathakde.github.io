@@ -1,26 +1,26 @@
 import re
 
+import httpx2
 import nh3
-import requests
 from bs4 import BeautifulSoup
 from loguru import logger
 
 from pathakde_github_io.publications.model import AstroExplorerImage
 
 
-def get_caption(image: AstroExplorerImage) -> str:
+async def get_caption(client: httpx2.AsyncClient, image: AstroExplorerImage) -> str:
     url = image.highres
 
-    def get_html(url: str) -> str:
-        response = requests.get(url)
+    async def get_html(url: str) -> str:
+        res = await client.get(url, follow_redirects=True)
 
-        if response.status_code == 200:
-            return response.text
+        if res.status_code == 200:
+            return res.text
         else:
             logger.error(
                 "Failed to fetch page. status={status} | text={text}",
-                status=response.status_code,
-                text=response.text,
+                status=res.status_code,
+                text=res.text,
             )
 
     def strip_outer_div_or_p(html_string: str):
@@ -67,4 +67,4 @@ def get_caption(image: AstroExplorerImage) -> str:
             return f"<strong>{figure_number}</strong> {cleaned_caption_content}"
         return cleaned_caption_content
 
-    return parse_caption(get_html(url))
+    return parse_caption(await get_html(url))

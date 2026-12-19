@@ -1,0 +1,158 @@
+abstract: Stellar feedback (e.g., radiation, stellar winds, photo-ionization, supernovae)
+  sets star formation efficiencies, drives cloud dispersal, shapes cluster evolution,
+  and is highly dependent on the local environment. We present the first cluster-scale
+  measurements of all major modes of pre-supernova stellar feedback in $\sim$1300
+  young, massive star clusters in NGC 3256, the closest merging luminous infrared
+  galaxy (LIRG). Using a combination of VLT/MUSE, HST, JWST/NIRCam, JWST/MIRI, and
+  ALMA data, we measure the strength of stellar feedback (ultraviolet, infrared, ionizing
+  radiation pressures, ionized gas pressure, stellar wind pressure) across NGC 3256,
+  and compare to feedback measurements in normal star forming galaxies from the PHANGS
+  sample. While ionized gas pressure is the dominant feedback mechanism in normal
+  galaxies, radiation pressure dominates over ionized gas pressure in NGC 3256 (accounting
+  for $\gtrsim50\%$ of the total pre-supernova feedback budget). Despite $\sim100\times$
+  higher local interstellar medium (ISM) pressures in NGC 3256 compared to PHANGS,
+  most star clusters in NGC 3256 still appear over-pressured by about a factor of
+  three relative to the confining ISM pressures, suggesting that pre-supernova feedback
+  is critical for driving HII region expansion even in dense starburst environments.
+  Only clusters in the densest regions (within $\sim1$ kpc of either nucleus and along
+  the overlap region, $Σ_{\rm Mol}\gtrsim500\,M_\odot\rm\,pc^{-2}$) appear confined
+  by the dense ISM.
+figures:
+- id: S1.F1
+  figure_content: '<a href="https://arxiv.org/html/2612.13833v1#S1.F1" rel="noopener
+    noreferrer"><div>
+
+    <div><img alt="Refer to caption" height="153" src="https://arxiv.org/html/2612.13833v1/pressure_violin_plots.png"
+    width="476"/></div><div></div><div><img alt="Refer to caption" height="177" src="https://arxiv.org/html/2612.13833v1/NGC3256_jwst_img.png"
+    width="476"/></div><div></div><div><img alt="Refer to caption" height="177" src="https://arxiv.org/html/2612.13833v1/NGC3256_hst_img.png"
+    width="476"/></div></div></a>'
+  caption: '<span>Figure 1: </span>
+
+    <span>Top</span>: Summarizing the median, \( 16^{\rm th}{-}84^{\rm th} \) percentile,
+    and distribution of stellar feedback and ambient ISM pressures: UV radiation pressure
+    on dust (\( P_{\rm Rad}^{\rm Direct} \); blue), IR radiation pressure on dust
+    (\( P_{\rm Rad}^{\rm Reprocessed} \); red), ionizing radiation pressure on H (\(
+    P_{\rm Rad}^{\rm Ion} \); green), stellar wind pressure (\( P_{\rm Wind} \); yellow),
+    warm ionized gas pressure (\( P_{\rm Therm} \); gray ), turbulent ISM pressure
+    (\( \langle P_{\rm Turb}\rangle \); pink) and ISM disk equilibrium pressure (\(
+    \langle P_{\rm DE}\rangle \); purple). Dot-dashed lines show respective pressure
+    distributions at \( A_{\rm V}\times 3 \). Pink and purple dot-dashed lines use
+    a Milky Way \( \alpha_{\rm CO}^{\rm MW} \) instead of the fiducial \( \alpha_{\rm
+    CO}^{\rm LIRG}=1.38\rm\,M_{\odot}pc^{-2}/(K\,km\,s^{-1}) \).
+
+    <span>Middle</span>: JWST RGB image of NGC 3256, with locations of the Northern
+    (blue X) and Southern (red X) nucleus, with <cite><a href="https://arxiv.org/html/2612.13833v1#bib.bib13"
+    rel="noopener noreferrer" title="">Linden et al. [41]</a></cite> clusters overlaid,
+    colored by \( f_{\rm trap}=P_{\rm Rad}^{\rm Reprocessed}/P_{\rm Rad}^{\rm Direct}
+    \).
+
+    <span>Bottom</span>: HST image with clusters colored by \( P_{\rm Rad}^{\rm Direct}/P_{\rm
+    Therm} \).
+
+    \( P_{\rm Rad}^{\rm Direct} \) is the dominant stellar feedback term in most star
+    clusters.
+
+    '
+- id: S3.F2
+  figure_content: '<a href="https://arxiv.org/html/2612.13833v1#S3.F2" rel="noopener
+    noreferrer"><div>
+
+    <div><img alt="Refer to caption" height="209" src="https://arxiv.org/html/2612.13833v1/PDir_vs_PReprocessed.png"
+    width="476"/></div><div></div><div><img alt="Refer to caption" height="209" src="https://arxiv.org/html/2612.13833v1/PDir_vs_PTherm.png"
+    width="476"/></div></div></a>'
+  caption: '<span>Figure 2: </span>
+
+    <span>Top</span>: Comparing UV and IR radiation pressures on dust, \( P_{\rm Rad}^{\rm
+    Direct} \) and \( P_{\rm Rad}^{\rm Reprocessed} \) (top left), for clusters in
+    NGC 3256 (red; this work), H II regions in PHANGS galaxies <cite>[<a href="https://arxiv.org/html/2612.13833v1#bib.bib17"
+    rel="noopener noreferrer" title="">54</a>, <a href="https://arxiv.org/html/2612.13833v1#bib.bib21"
+    rel="noopener noreferrer" title="">55</a>, grey points and contours;]</cite>,
+    sub-sample of PHANGS H II regions in galaxy centers (brown contours) and with
+    similar sizes (\( R\leq 15 \) pc; black contours), Magellanic Cloud H II regions
+    <cite>[<a href="https://arxiv.org/html/2612.13833v1#bib.bib45" rel="noopener noreferrer"
+    title="">42</a>, green points;]</cite>, H II regions in the Milky Way CMZ <cite>[<a
+    href="https://arxiv.org/html/2612.13833v1#bib.bib38" rel="noopener noreferrer"
+    title="">11</a>, yellow points;]</cite>, and ultra-compact H II regions (UCHRs)
+    in the Milky Way <cite>[<a href="https://arxiv.org/html/2612.13833v1#bib.bib37"
+    rel="noopener noreferrer" title="">51</a>, blue points;]</cite>. The dashed line
+    marks \( P_{\rm Rad}^{\rm Reprocessed}=P_{\rm Rad}^{\rm Direct} \). The top right
+    panel similarly compares the IR-to-UV radiation pressure ratio \( f_{\rm trap}=P_{\rm
+    Rad}^{\rm Reprocessed}/P_{\rm Rad}^{\rm Direct} \) across samples.
+
+    <span>Bottom</span>: Comparing \( P_{\rm Rad}^{\rm Direct} \) and the warm gas
+    pressure \( P_{\rm Therm} \) (bottom left), and the radiation-to-warm gas pressure
+    ratio \( P_{\rm Therm}/P_{\rm Rad}^{\rm Direct} \) (bottom right), using \( n_{\rm
+    e,\,[SII]} \) (filled red contours) and \( n_{\rm e,\,Str\ddot{o}m} \) (unfilled
+    crimson contours); the dashed black line marks \( P_{\rm Therm}=P_{\rm Rad}^{\rm
+    Direct} \).
+
+    Radiation pressures in NGC 3256 are \( 2{-}3 \) dex higher than similarly-sized
+    clusters in nearby spirals. \( P_{\rm Pad}^{\rm Direct} \) is the dominant feedback
+    term in NGC 3256, while \( P_{\rm Therm} \) dominates in normal galaxies.
+
+    '
+- id: S3.F3
+  figure_content: '<a href="https://arxiv.org/html/2612.13833v1#S3.F3" rel="noopener
+    noreferrer"><div>
+
+    <div><img alt="Refer to caption" height="308" src="https://arxiv.org/html/2612.13833v1/NGC3256_PExt_summary.png"
+    width="476"/></div><div></div><div><img alt="Refer to caption" height="209" src="https://arxiv.org/html/2612.13833v1/PTurb_vs_PDE_vPHANGS.png"
+    width="476"/></div></div></a>'
+  caption: '<span>Figure 3: </span>
+
+    <span>Top left</span>: ALMA CO(2–1) integrated intensity map of NGC 3256, with
+    young clusters colored by the ISM turbulent gas-to-disk equilibrium pressure \(
+    \log(\langle P_{\rm Turb}\rangle/\langle P_{\rm DE}\rangle) \). The dashed rectangle
+    marks the southern galaxy. <span>Top right</span>: Normalized distributions of
+    the inclination-corrected molecular-gas surface density \( \langle\Sigma_{\rm
+    Mol}\rangle \), CO velocity dispersion \( \langle\sigma_{\rm Mol}\rangle \), and
+    \( \langle P_{\rm Turb}\rangle/\langle P_{\rm DE}\rangle \). Solid vertical lines
+    mark the medians (printed), and the black dashed line marks ISM disk pressure
+    equilibrium. <span>Bottom left</span>: Comparing \( \langle P_{\rm Turb}\rangle
+    \) as a function of \( \langle P_{\rm DE}\rangle \) for NGC 3256, clusters split
+    by location – the Northern (blue) and Southern galaxy (red); and around all H II
+    regions in PHANGS galaxies <cite>[<a href="https://arxiv.org/html/2612.13833v1#bib.bib41"
+    rel="noopener noreferrer" title="">60</a>, <a href="https://arxiv.org/html/2612.13833v1#bib.bib32"
+    rel="noopener noreferrer" title="">62</a>, <a href="https://arxiv.org/html/2612.13833v1#bib.bib17"
+    rel="noopener noreferrer" title="">54</a>, grey;]</cite>, subset of PHANGS H II
+    regions in galaxy centers (yellow), and with similar sizes (\( R\leq 15 \) pc;
+    black contours). <span>Bottom right</span>: \( \langle P_{\rm Turb}\rangle/\langle
+    P_{\rm DE}\rangle \) as a function of \( \langle\Sigma_{\rm Mol}\rangle \). The
+    dashed black lines mark equilibrium, \( \langle P_{\rm Turb}\rangle=\langle P_{\rm
+    DE}\rangle \).
+
+    Both ISM pressures in NGC 3256 are \( \sim 1{-}3 \) dex higher than PHANGS galaxies.
+    \( \sim 30\% \) clusters are found in turbulence-dominated ISM, most of which
+    correspond to the overlap region and the southern nucleus.
+
+    '
+- id: S3.F4
+  figure_content: '<a href="https://arxiv.org/html/2612.13833v1#S3.F4" rel="noopener
+    noreferrer"><div>
+
+    <div><img alt="Refer to caption" height="308" src="https://arxiv.org/html/2612.13833v1/NGC3256_overpressure_summary.png"
+    width="476"/></div><div></div><div><img alt="Refer to caption" height="209" src="https://arxiv.org/html/2612.13833v1/Overpressure_vs_LHacorr_PTurb_Pext.png"
+    width="476"/></div></div></a>'
+  caption: '<span>Figure 4: </span>
+
+    <span>Top left</span>: MUSE H\( \alpha \) emission map, with clusters colored
+    by the pre-supernova stellar feedback “overpressure” \( P_{\rm Feedback}^{\rm
+    tot}/\langle P_{\rm Turb}\rangle \). Maroon dashed region indicates the southern
+    galaxy. <span>Top right</span>: Normalized distributions of the total pre-supernova
+    feedback pressure \( P_{\rm Feedback}^{\rm tot} \), \( P_{\rm Feedback}^{\rm tot}/\langle
+    P_{\rm DE}\rangle \), and \( P_{\rm Feedback}^{\rm tot}/\langle P_{\rm Turb}\rangle
+    \). Solid vertical lines mark the medians (printed), and dashed black lines mark
+    pressure equilibrium. <span>Bottom</span>: Feedback-to-ambient pressure ratio,
+    \( P_{\rm Feedback}^{\rm tot}/\langle P_{\rm Turb}\rangle \) for NGC 3256 and
+    \( P_{\rm Feedback}^{\rm tot}/\langle P_{\rm DE}\rangle \) for PHANGS, as a function
+    of extinction-corrected cluster H\( \alpha \) luminosity (left) and molecular-gas
+    surface density (right). Gray points show the full PHANGS sample, black contours
+    show \( R\leq 15 \) pc H II regions, gold contours show PHANGS galaxy centers,
+    and blue and red contours show the northern and southern galaxy in the merger,
+    respectively. The dashed black lines mark pressure equilibrium between stellar
+    feedback and the turbulent ISM.
+
+    Despite having both higher feedback pressures and ISM pressures, similar sized
+    clusters in NGC 3256 and PHANGS are similarly over-pressured.
+
+    '
