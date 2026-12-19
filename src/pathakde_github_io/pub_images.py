@@ -128,7 +128,11 @@ async def main():
         publication_coroutines = []
         for publication in get_publications():
             publication_coroutines.append(publication_coroutine(publication))
+
+        t1 = time.perf_counter()
         await asyncio.gather(*publication_coroutines)
+        elasped_s = time.perf_counter() - t1
+        logger.debug(f"main done elapsed={elasped_s:.2f}")
 
 if __name__ == "__main__":
     asyncio.run(main())
