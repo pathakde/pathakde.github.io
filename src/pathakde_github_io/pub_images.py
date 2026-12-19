@@ -6,6 +6,8 @@ from loguru import logger
 from pathakde_github_io.publications.ads import AdsClient
 from pathakde_github_io.site.site import (
     get_publications,
+    write_data_file,
+    DataFile
 )
 
 if not find_dotenv():
@@ -44,6 +46,10 @@ def main():
                 for f in graphics.figures:
                     for i in f.images:
                         logger.info(f"image_link={i.highres_image_link()}")
+                
+                data_file = DataFile(abstract, [])
+
+                write_data_file(publication, data_file)
             except Exception as e:
                 logger.exception(e)
 
