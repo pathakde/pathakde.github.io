@@ -49,16 +49,18 @@ def data_file_from_ads(bibcode: str):
     return DataFile(abstract=abstract, figures=data_file_figures)
 
 
-def data_file_from_arxiv(arxiv_html: str):
+def data_file_from_arxiv(bibcode: str, arxiv_html: str):
+    abstract = ads_client.get_abstract(bibcode)
+
     arxiv_html_content = get_arxiv_html(arxiv_html)
     arxiv_id = arxiv_html.split("/")[-1]
     arxiv_figures = parse_arxiv_html(arxiv_html_content, arxiv_id)
 
     data_file_figures: list[Figure] = []
     for f in arxiv_figures:
-        data_file_figures.append(Figure(id=f.id, content=f.content, caption=f.caption))
+        data_file_figures.append(Figure(id=f.id, figure_content=f.content, caption=f.caption))
 
-    return data_file_figures
+    return DataFile(abstract=abstract, figures=data_file_figures)
 
 
 def main():
@@ -73,7 +75,7 @@ def main():
                 if publication.arxiv_html:
                     logger.debug(f"getting figures from arxiv html instead...")
 
-                    data_file = data_file_from_arxiv(publication.arxiv_html)
+                    data_file = data_file_from_arxiv(bibcode, publication.arxiv_html)
                 else:
                     data_file = data_file_from_ads(publication.bibcode)
                 write_data_file(publication, data_file)

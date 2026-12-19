@@ -61,7 +61,7 @@ class Figure(BaseModel):
     id: str
     url: str | None = None
     image_path: str | None = None
-    content: str | None = None
+    figure_content: str | None = None
     caption: str
 
 
