@@ -5,10 +5,10 @@ import requests
 from bs4 import BeautifulSoup
 from loguru import logger
 
-from pathakde_github_io.publications.model import Image
+from pathakde_github_io.publications.model import AstroExplorerImage
 
 
-def get_caption(image: Image) -> str:
+def get_caption(image: AstroExplorerImage) -> str:
     url = image.highres
 
     def get_html(url: str) -> str:

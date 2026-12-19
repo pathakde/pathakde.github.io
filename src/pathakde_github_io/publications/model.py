@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 
 
-class Image(BaseModel):
+class AstroExplorerImage(BaseModel):
     thumbnail: str
     highres: str  # link to astroexplorer
 
@@ -13,12 +13,12 @@ class Image(BaseModel):
         return "/".join(self.thumbnail.split("/")[:-1]) + "/" + highres_file
 
 
-class Figure(BaseModel):
-    images: list[Image]
+class AdsFigure(BaseModel):
+    images: list[AstroExplorerImage]
 
 
 class GraphicsRes(BaseModel):
-    figures: list[Figure]
+    figures: list[AdsFigure]
 
 
 class AbstractResResDoc(BaseModel):

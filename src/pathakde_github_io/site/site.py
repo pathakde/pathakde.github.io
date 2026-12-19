@@ -1,8 +1,5 @@
-from dataclasses import asdict, dataclass
-
 import frontmatter
 import yaml
-from loguru import logger
 from pydantic import BaseModel, Field
 
 from pathakde_github_io.config import PROJECT_ROOT
@@ -60,16 +57,15 @@ def get_publications() -> list[Publication]:
     return publications
 
 
-@dataclass
-class Figure:
+class Figure(BaseModel):
     id: str
-    url: str
-    image_path: str
+    url: str | None = None
+    image_path: str | None = None
+    content: str | None = None
     caption: str
 
 
-@dataclass
-class DataFile:
+class DataFile(BaseModel):
     abstract: str
     figures: list[Figure]
 
@@ -80,7 +76,7 @@ def write_data_file(publication: Publication, data_file: DataFile):
 
     with open(save_path, "w", encoding="utf-8") as file:
         yaml.dump(
-            asdict(data_file),
+            data_file.model_dump(exclude_none=True),
             file,
             default_flow_style=False,
             allow_unicode=True,
