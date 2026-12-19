@@ -28,12 +28,12 @@ ads_client = AdsClient(ADS_API_KEY)
 
 def main():
     for publication in get_publications():
+        bibcode = publication.bibcode
+        logger.debug(f"bibcode={bibcode}...start")
         if not publication.published():
             logger.debug(f"bibcode={bibcode} not published")
         else:
             try:
-                bibcode = publication.bibcode
-
                 abstract = ads_client.get_abstract(bibcode)
                 graphics = ads_client.get_graphics(bibcode)
 
@@ -55,6 +55,8 @@ def main():
                 write_data_file(publication, data_file)
             except Exception as e:
                 logger.exception(e)
+        logger.debug(f"bibcode={bibcode}...done")
+
 
 
 if __name__ == "__main__":
