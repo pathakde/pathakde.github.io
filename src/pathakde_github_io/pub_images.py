@@ -2,6 +2,7 @@ import os
 
 from dotenv import find_dotenv, load_dotenv
 from loguru import logger
+from natsort import natsorted
 
 from pathakde_github_io.publications.ads import AdsClient
 from pathakde_github_io.publications.astro_explorer import get_caption
@@ -49,6 +50,7 @@ def main():
                                 caption=caption,
                             )
                         )
+                data_file_figures = natsorted(data_file_figures, key=lambda f: f.url)
 
                 data_file = DataFile(abstract, data_file_figures)
 

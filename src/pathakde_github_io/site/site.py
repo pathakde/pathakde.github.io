@@ -39,7 +39,7 @@ class Publication(BaseModel):
         return True  # Iterated through all files and found no images
 
     def data_file(self):
-        return self.data_dir() / "data.yml"
+        return self.data_dir() / "pub.yml"
 
     def has_data_file(self) -> bool:
         return self.data_file().is_file()
