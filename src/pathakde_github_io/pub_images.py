@@ -73,7 +73,7 @@ def main():
                 if publication.arxiv_html:
                     logger.debug(f"getting figures from arxiv html instead...")
 
-                    data_file = data_file_from_arxiv(publication.bibcode)
+                    data_file = data_file_from_arxiv(publication.arxiv_html)
                 else:
                     data_file = data_file_from_ads(publication.bibcode)
                 write_data_file(publication, data_file)
